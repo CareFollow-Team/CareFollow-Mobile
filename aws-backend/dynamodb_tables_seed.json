@@ -1,0 +1,102 @@
+{
+  "tablas": [
+    {
+      "nombreTabla": "CareFollow_Pacientes",
+      "partitionKey": "pacienteId (String)",
+      "sortKey": "Ninguna",
+      "ejemploItem": {
+        "pacienteId": "p_elena",
+        "iniciales": "EM",
+        "nombre": "Elena Morales",
+        "edad": 58,
+        "codigoHistoria": "HC-8420",
+        "diagnostico": "DM2 (4 años evol.)",
+        "estado": "Estable · En meta",
+        "filtros": ["ACTIVE"],
+        "adherencia": 94,
+        "ultimaGlucemiaMgDl": 112,
+        "ultimaGlucemiaContexto": "Ayunas",
+        "proximaCita": "1 Nov",
+        "diasProximaCita": "En 8 días",
+        "eGFR": 78,
+        "hbA1c": "6.8%",
+        "vasosAgua": 6,
+        "metaAgua": 8,
+        "caminataKm": 4.2,
+        "metaCaminataKm": 5.0,
+        "caminataMin": 52,
+        "notaMedica": "Excelente consistencia con las caminatas matutinas, Elena."
+      }
+    },
+    {
+      "nombreTabla": "CareFollow_Medicaciones",
+      "partitionKey": "medicacionId (String)",
+      "sortKey": "Ninguna",
+      "ejemploItem": {
+        "medicacionId": "d1",
+        "pacienteId": "p_elena",
+        "nombre": "Metformina",
+        "claseFarmaco": "Biguanida · Vía oral",
+        "dosisMg": 850,
+        "dosisDisponibles": [500, 850, 1000],
+        "frecuenciaDia": 2,
+        "comidas": ["Desayuno", "Cena"],
+        "horarioTexto": "Con el desayuno · 08:00 AM",
+        "instruccion": "Tomar junto con alimentos para evitar molestias digestivas.",
+        "estadoHoy": "TAKEN",
+        "activo": true
+      }
+    },
+    {
+      "nombreTabla": "CareFollow_Glucemias",
+      "partitionKey": "pacienteId (String)",
+      "sortKey": "registroId (String)",
+      "ejemploItem": {
+        "pacienteId": "p_elena",
+        "registroId": "g_20231024074500",
+        "fechaHora": "Hoy 07:45 AM",
+        "contexto": "Ayunas",
+        "valorMgDl": 104
+      }
+    },
+    {
+      "nombreTabla": "CareFollow_Historial",
+      "partitionKey": "pacienteId (String)",
+      "sortKey": "diaId (String)",
+      "ejemploItem": {
+        "pacienteId": "p_elena",
+        "diaId": "h24",
+        "diaCorto": "Hoy",
+        "numeroDia": "24",
+        "fechaCompleta": "Miércoles, 24 de Octubre",
+        "esHoy": true,
+        "esFuturo": false,
+        "habitosCompletados": 4,
+        "glucosaAyunas": 104,
+        "glucosaPosprandial": 118,
+        "notaComida": "Ensalada verde variada y pescado fresco al vapor.",
+        "vasosAgua": 8,
+        "caminataKm": 5.2,
+        "caminataMin": 70,
+        "estadoAnimo": "Con buena energía y sin malestar durante todo el día.",
+        "notaRetrospectiva": ""
+      }
+    },
+    {
+      "nombreTabla": "CareFollow_Exportaciones",
+      "partitionKey": "exportacionId (String)",
+      "sortKey": "Ninguna",
+      "ejemploItem": {
+        "exportacionId": "exp_p_elena",
+        "pacienteId": "p_elena",
+        "rangoFechas": "Últimos 3 meses",
+        "cifradoActivo": true,
+        "claveTemporal": "CF-8420-ELN",
+        "pinSeguridad": "123456",
+        "intentosRestantes": 3,
+        "desbloqueado": false,
+        "caducada": false
+      }
+    }
+  ]
+}
